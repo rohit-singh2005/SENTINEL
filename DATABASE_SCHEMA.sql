@@ -59,6 +59,15 @@ CREATE INDEX idx_health_checks_checked_at ON health_checks(checked_at DESC);
 CREATE INDEX idx_alerts_monitor_id ON alerts(monitor_id);
 CREATE INDEX idx_incidents_monitor_id ON incidents(monitor_id);
 
+-- Table privileges for the API. Newer Supabase projects do not grant these
+-- automatically. Only signed-in users ("authenticated") get access; anonymous
+-- visitors ("anon") get none. Row Level Security below still limits each user
+-- to their own rows.
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.monitors TO authenticated;
+GRANT SELECT, INSERT ON public.health_checks TO authenticated;
+GRANT SELECT ON public.alerts TO authenticated;
+GRANT SELECT ON public.incidents TO authenticated;
+
 -- Enable Row Level Security
 ALTER TABLE monitors ENABLE ROW LEVEL SECURITY;
 ALTER TABLE health_checks ENABLE ROW LEVEL SECURITY;
