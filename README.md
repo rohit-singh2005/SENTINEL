@@ -73,6 +73,21 @@ Visit `http://localhost:5173`
 npm run build
 ```
 
+## Deploy to Vercel
+
+The repo is ready for Vercel: `vercel.json` sets the Vite build and routes every page to `index.html` (needed for Vue Router), and `api/check.js` is a serverless function that runs uptime checks from the server.
+
+1. Push this repository to GitHub (make sure `src/`, `api/` and `vercel.json` are committed; `.env` is ignored on purpose).
+2. On [vercel.com](https://vercel.com), choose **Add New → Project** and import the repository. The Vite preset is detected automatically.
+3. Under **Environment Variables**, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (the same values as your local `.env`), then **Deploy**.
+4. In Supabase, open **Authentication → URL Configuration**: set **Site URL** to your Vercel address (e.g. `https://sentinel-xyz.vercel.app`) and add it to **Redirect URLs**, so Google and GitHub sign-in return to the live site.
+
+### Why the `/api/check` function?
+
+Browsers block most cross-origin requests (CORS), so a check made from the dashboard page would report many healthy sites as down. On Vercel, the dashboard calls `/api/check?url=…`, which fetches the site server-side and returns only the status code and response time. It refuses private and internal addresses (localhost, 10.x, 192.168.x, cloud metadata, etc.) and does not follow redirects, so it can't be used to reach internal services. With `npm run dev`, where `/api` is not served, the dashboard falls back to a browser check and labels CORS-blocked results as such.
+
+Checks run while the dashboard is open in a browser; there is no background scheduler.
+
 ## Usage
 
 1. **Sign Up** - Create a new account
