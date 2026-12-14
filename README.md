@@ -45,7 +45,7 @@ cp .env.example .env
 3. Add your Supabase URL and Anon Key to `.env`
 ```
 VITE_SUPABASE_URL=your_supabase_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key
 ```
 
 4. Set up Supabase database tables (use the provided SQL schema)
@@ -79,7 +79,7 @@ The repo is ready for Vercel: `vercel.json` sets the Vite build and routes every
 
 1. Push this repository to GitHub (make sure `src/`, `api/` and `vercel.json` are committed; `.env` is ignored on purpose).
 2. On [vercel.com](https://vercel.com), choose **Add New → Project** and import the repository. The Vite preset is detected automatically.
-3. Under **Environment Variables**, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (the same values as your local `.env`), then **Deploy**.
+3. Under **Environment Variables**, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (the same values as your local `.env`; the key is under Supabase **Project Settings → API Keys** and starts with `sb_publishable_`. Never use the `sb_secret_` key here), then **Deploy**.
 4. In Supabase, open **Authentication → URL Configuration**: set **Site URL** to your Vercel address (e.g. `https://sentinel-xyz.vercel.app`) and add it to **Redirect URLs**, so Google and GitHub sign-in return to the live site.
 
 ### Why the `/api/check` function?

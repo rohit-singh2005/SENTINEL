@@ -93,6 +93,18 @@ CREATE POLICY "Users can view health checks for their monitors"
     )
   );
 
+-- The dashboard records each check it runs, so users must be able to insert
+-- health checks for their own monitors (without this, inserts are rejected by RLS)
+CREATE POLICY "Users can insert health checks for their monitors"
+  ON health_checks FOR INSERT
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM monitors
+      WHERE monitors.id = health_checks.monitor_id
+      AND monitors.user_id = auth.uid()
+    )
+  );
+
 -- RLS Policies for alerts
 CREATE POLICY "Users can view alerts for their monitors"
   ON alerts FOR SELECT
